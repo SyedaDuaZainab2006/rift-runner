@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e20">
+  <title>Rift Runner — Boss Edition</title>
+  <meta name="description" content="Fight five unique bosses in five procedurally generated levels, collect rift shards, upgrade your runner and escape the Nexus.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game-shell">
+  <header class="masthead">
+    <a href="#" id="home" class="brand" aria-label="Rift Runner home"><span class="logo"></span><span>RIFT<span class="brand-accent">RUNNER</span><small>BOSS EDITION</small></span></a>
+    <div class="head-right"><div class="best"><small>PERSONAL BEST</small><strong id="best-score">000000</strong></div><button id="sound" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫ <span>Sound on</span></button><button id="autofire" class="icon-button" aria-label="Toggle automatic blaster" title="Toggle automatic blaster">⊕ <span>Auto-fire on</span></button><button id="fullscreen" class="icon-button" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button></div>
+  </header>
+  <section class="console" id="console">
+    <div class="hud" id="hud">
+      <div class="hud-cell sector"><small>LEVEL</small><strong id="sector">01<span>/05</span></strong><div class="sector-dots" id="sector-dots"></div><span id="level-name" class="level-name">Derelict Hangar</span></div>
+      <div class="hud-cell integrity"><small>SUIT INTEGRITY</small><div id="health" class="health"></div></div>
+      <div class="hud-cell shards"><small>RIFT SHARDS <span id="shard-counter">0/4</span></small><div class="shard-meter" id="shard-meter"></div><span id="objective" class="objective">Collect all shards</span></div>
+      <div class="hud-cell score"><small>SCORE <span id="combo" class="combo">×1</span></small><strong id="score">000000</strong></div>
+      <button id="pause" class="pause" aria-label="Pause game" title="Pause game">Ⅱ</button>
+    </div>
+    <div class="arena" id="arena">
+      <canvas id="game" width="960" height="600" aria-label="Rift Runner game arena"></canvas>
+      <div class="boss-status" id="boss-status" hidden><div class="boss-label"><span id="boss-name"></span><span id="boss-phase"></span></div><div class="boss-meter"><i id="boss-health"></i></div><div class="boss-sub"><span id="boss-threat"></span><span id="boss-hp-text"></span></div></div><div id="notices" class="notice-layer" aria-live="polite"></div>
+      <div id="overlay" class="overlay"></div>
+    </div>
+    <div class="ability-bar">
+      <div class="ability"><div class="ability-symbol dash-symbol">ϟ</div><div class="ability-info"><strong>Phase dash</strong><div class="charge"><i id="dash-charge"></i></div><small id="dash-state">READY</small></div><kbd>SPACE</kbd></div>
+      <div class="ability"><div class="ability-symbol pulse-symbol">◎</div><div class="ability-info"><strong>Shock pulse</strong><div class="charge"><i id="pulse-charge"></i></div><small id="pulse-state">READY</small></div><kbd>E</kbd></div>
+      <div class="run-clock"><small>RUN TIME</small><strong id="time">00:00</strong></div>
+    </div>
+  </section>
+  <footer><span class="controls-line"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> Move <span class="separator"></span><kbd>SPACE</kbd> Dash <span class="separator"></span><kbd>E</kbd> Pulse <span class="separator"></span><kbd>J</kbd> / Click Fire <span class="separator"></span><kbd>P</kbd> Pause</span><span id="status-message" aria-live="polite">Ready to run</span></footer>
+  <div id="touch-controls" class="touch-controls">
+    <div class="touch-joystick" id="joystick" aria-label="Drag this movement controller"><div class="stick" id="stick"></div><span>MOVE</span></div>
+    <div class="touch-actions"><button data-action="fire" class="touch-action fire-touch">⊕<small>FIRE</small></button><button data-action="pulse" class="touch-action pulse-touch">◎<small>PULSE</small></button><button data-action="dash" class="touch-action dash-touch">ϟ<small>DASH</small></button></div>
+  </div>
+</main>
+<script src="engine.js"></script><script src="render.js"></script><script src="app.js"></script>
+</body>
+</html>
